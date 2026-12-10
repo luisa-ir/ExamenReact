@@ -8,8 +8,9 @@ import { formatearPrecio } from '../utils/formato.js';
 const CATEGORIAS = [
 { valor: 'todas', texto: 'Todas las categorías' },
 { valor: 'computadores', texto: 'Computadores' },
+{ valor: 'celulares', texto: 'Celulares' },
 { valor: 'tables', texto: 'Tables' },
-{ valor: 'mause', texto: 'Meaus' },
+{ valor: 'accesorios', texto: 'Accesorios' },
 ];
 
 function ProductosAxios (){
