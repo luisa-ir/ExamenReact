@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import axios from 'axios';
 
-import { apiDummy } from '../Services/apiDummy.js';
+import { apiDummy } from '../services/apiDummy.js';
 import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio } from '../utils/formato.js';
 
