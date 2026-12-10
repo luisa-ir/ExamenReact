@@ -60,10 +60,64 @@ function ProductosAxios (){
     }
     };
 
-    
+    cargarProductos();
 
+    // Limpieza: si la categoría cambia rápido, cancelamos la anterior
+    return () => controlador.abort();
+}, [categoria]);
 
+return (
+    <div>
+    <div className="catalogo__barra">
+        <h2 className="catalogo__titulo">
+        DummyJSON <span className="etiqueta etiqueta--axios">Axios</span>
+        </h2>
 
+        {/* Select CONTROLADO: al cambiar, se dispara el useEffect */}
+        <select
+        className="buscador"
+        value={categoria}
+        onChange={(e) => setCategoria(e.target.value)}
+        aria-label="Filtrar por categoría"
+        >
+        {CATEGORIAS.map((c) => (
+            <option key={c.valor} value={c.valor}>
+            {c.texto}
+            </option>
+        ))}
+        </select>
+    </div>
 
+      {/* Render condicional con operadores ternarios */}
+    {cargando ? (
+        <div className="estado estado--cargando">
+        <span className="spinner" aria-hidden="true"></span>
+        Cargando productos con Axios...
+        </div>
+    ) : error ? (
+        <div className="estado estado--error"> {error}</div>
+    ) : (
+        <div className="grilla">
+        {productos.map((producto) => (
+            <article key={producto.id} className="tarjeta">
+            <div className="tarjeta__imagen">
+                <img src={producto.imagen} alt={producto.titulo} loading="lazy" />
+            </div>
+            <span className="tarjeta__categoria">{producto.categoria}</span>
+            <h3 className="tarjeta__titulo">{producto.titulo}</h3>
+            <p className="tarjeta__precio">{formatearPrecio(producto.precio)}</p>
+            <button
+                type="button"
+                className="btn btn--primario"
+                onClick={() => agregarProducto(producto)}
+            >
+                Agregar al carrito
+            </button>
+            </article>
+        ))}
+        </div>
+    )}
+    </div>
+);
 };
 export default ProductosAxios;
