@@ -1,5 +1,4 @@
 import { useNavigate } from 'react-router-dom';
-
 import bannerCatalogo from '../assets/banner-catalogo.svg';
 import bannerCompras from '../assets/banner-compras.svg';
 
