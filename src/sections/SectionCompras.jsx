@@ -15,7 +15,18 @@ return (
         className="seccion__banner"
     />
 
-    
+    <div className="pestanas">
+        <NavLink to="/compras" end className="pestanas__item">
+        Carrito ({distintos})
+        </NavLink>
+        <NavLink to="/compras/resumen" className="pestanas__item">
+        Resumen de compra
+        </NavLink>
+    </div>
+
+    <div className="seccion__contenido">
+        <Outlet />
+    </div>
     </section>
 );
 }
