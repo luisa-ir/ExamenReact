@@ -16,8 +16,7 @@ const envio = productos.length > 0 ? COSTO_ENVIO : 0;
 const total = subtotal + envio;
 
 useEffect(() => {
-    if (!mensaje) return; // si no hay mensaje, no hacemos nada
-
+    if (!mensaje) return; 
     const temporizador = setTimeout(() => setMensaje(''), 4000);
 
     // Limpieza: si el componente se desmonta antes, cancelamos
@@ -25,12 +24,53 @@ useEffect(() => {
 }, [mensaje]);
 
 const finalizarCompra = () => {
-    setMensaje(`¡Gracias por tu compra de ${formatearPrecio(total)}! 🎉`);
+    setMensaje(`¡Gracias por tu compra de ${formatearPrecio(total)}! `);
     vaciarCarrito(); // acción de Zustand
 };
 
+return (
+    <div className="resumen">
+    <h2>Resumen de compra</h2>
 
+    <dl className="resumen__tabla">
+        <dt>Productos distintos</dt>
+        <dd>{productos.length}</dd>
 
+        <dt>Unidades</dt>
+        <dd>{unidades}</dd>
 
+        <dt>Subtotal</dt>
+        <dd>{formatearPrecio(subtotal)}</dd>
+
+        <dt>Envío</dt>
+        <dd>{formatearPrecio(envio)}</dd>
+
+        <dt className="resumen__total">Total</dt>
+        <dd className="resumen__total">{formatearPrecio(total)}</dd>
+    </dl>
+
+    <div className="resumen__acciones">
+
+        <button
+        type="button"
+        className="btn btn--primario"
+        onClick={finalizarCompra}
+        disabled={productos.length === 0}
+        >
+        Finalizar compra
+        </button>
+        <button
+        type="button"
+        className="btn btn--peligro"
+        onClick={vaciarCarrito}
+        disabled={productos.length === 0}
+        >
+        Vaciar carrito
+        </button>
+    </div>
+
+    {mensaje && <p className="estado estado--exito">{mensaje}</p>}
+    </div>
+);
 }
 export default Resumen;
