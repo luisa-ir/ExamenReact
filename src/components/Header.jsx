@@ -1,8 +1,9 @@
 import {useEffect} from 'react';
 import {useNavigate} from 'react-router-dom';
+import { ShoppingCart } from 'lucide-react';
 
 import {useCarritoStore} from '../store/carritoStore.js';
-import logo from '../assets/logo.svg';
+import logo from '../assets/logo.png';
 
 function Header() {
     const navigate = useNavigate();
@@ -30,6 +31,7 @@ function Header() {
         aria-label={`ver carrito, ${totalUnidades} productos`}
         >
 
+        <ShoppingCart aria-hidden="true" size={24} />
         {totalUnidades > 0 &&(<span className="header__burbuja">{totalUnidades}</span>)}
         </button> 
     </header>

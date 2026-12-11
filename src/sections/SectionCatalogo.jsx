@@ -1,6 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom';
 
-import banner from '../assets/banner-catalogo.svg';
+import banner from '../assets/banner-catalogo.jpg';
 
 function SectionCatalogo() {
 return (

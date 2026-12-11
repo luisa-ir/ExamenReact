@@ -4,12 +4,14 @@
   --verde-700: #0F766E; 
   --verde-100: #CCFBF1;
   --naranja-600: #EA580C; 
+  --naranja-500: #F97316;
   --ambar-400: #FBBF24;
   --rojo-600: #DC2626; 
   --rojo-100: #FEE2E2;
   --gris-900: #1F2937; 
   --gris-300: #D1D5DB;
   --gris-100: #F3F4F6; 
+  --gris-600: #4B5563;
   --blanco: #FFFFFF;
   --sombra: 0 4px 14px #0000001A; 
   --radio: 12px;
@@ -69,6 +71,7 @@ img {
 .header__logo {
   width: 48px;
   height: 48px;
+  object-fit: contain;
 }
 
 .header__titulo {
@@ -82,6 +85,9 @@ img {
 
 .header__carrito {
   position: relative;
+  display: grid;
+  place-items: center;
+  color: var(--blanco);
   font-size: 1.6rem;
   background-color: var(--verde-900);
   border: 2px solid transparent;

@@ -7,10 +7,10 @@ import { formatearPrecio } from '../utils/formato.js';
 
 const CATEGORIAS = [
 { valor: 'todas', texto: 'Todas las categorías' },
-{ valor: 'computadores', texto: 'Computadores' },
-{ valor: 'celulares', texto: 'Celulares' },
-{ valor: 'tables', texto: 'Tables' },
-{ valor: 'accesorios', texto: 'Accesorios' },
+{ valor: 'laptops', texto: 'Computadores' },
+{ valor: 'smartphones', texto: 'Celulares' },
+{ valor: 'tablets', texto: 'Tabletas' },
+{ valor: 'mobile-accessories', texto: 'Accesorios' },
 ];
 
 function ProductosAxios (){
@@ -30,7 +30,7 @@ function ProductosAxios (){
 
         // Elegimos el endpoint según la categoría seleccionada-
         const endpoint =
-        categoria === 'todas'
+        categoria === 'tecnologia'
             ? '/products?limit=24'
             : `/products/category/${categoria}`;
 

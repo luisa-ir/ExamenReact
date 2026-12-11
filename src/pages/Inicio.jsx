@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router-dom';
-import bannerCatalogo from '../assets/banner-catalogo.svg';
-import bannerCompras from '../assets/banner-compras.svg';
+import bannerCatalogo from '../assets/banner-catalogo.jpg';
+import bannerCompras from '../assets/banner-compras.jpg';
 
 function Inicio() {
     const navigate = useNavigate();

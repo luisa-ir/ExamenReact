@@ -10,13 +10,13 @@ function Footer() {
        
         <p className="footer__api">
 
-            <a href="https://fakestoreapi.com/products/category/elect ronics" target="_blank" rel="noreferrer">
+            <a href="https://fakestoreapi.com/products/category/electronics" target="_blank" rel="noreferrer">
            FakeStoreAPI 
             </a> 
             {' '}
            y{' '}
 
-           <a href="https://dummyjson.com/products/category/lapto ps" target="_blank" rel="noreferrer">
+           <a href="https://dummyjson.com/products/category/laptops" target="_blank" rel="noreferrer">
            DummyJSON
             </a>
         </p>
