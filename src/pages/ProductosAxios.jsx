@@ -6,18 +6,25 @@ import { useCarritoStore } from '../store/useCarritoStore.js';
 import { formatearPrecio } from '../utils/formato.js';
 
 const CATEGORIAS = [
-{ valor: 'todas', texto: 'Todas las categorías' },
-{ valor: 'laptops', texto: 'Computadores' },
-{ valor: 'smartphones', texto: 'Celulares' },
-{ valor: 'tablets', texto: 'Tabletas' },
-{ valor: 'mobile-accessories', texto: 'Accesorios' },
+  { valor: 'tecnologia', texto: 'Toda la tecnología' },
+  { valor: 'laptops', texto: 'Computadores' },
+  { valor: 'smartphones', texto: 'Celulares' },
+  { valor: 'tablets', texto: 'Tabletas' },
+  { valor: 'mobile-accessories', texto: 'Accesorios' },
+];
+
+const CATEGORIAS_TECNOLOGIA = [
+  'laptops',
+  'smartphones',
+  'tablets',
+  'mobile-accessories',
 ];
 
 function ProductosAxios (){
     const [productos, setProductos] = useState([]);
     const [cargando, setCargando] = useState(true);
     const [error, setError] = useState(null);
-    const [categoria, setCategoria] = useState('todas');
+    const [categoria, setCategoria] = useState('tecnologia');
     
     const agregarProducto = useCarritoStore((state) => state.agregarProducto);
 
@@ -28,20 +35,22 @@ function ProductosAxios (){
     try {
         setCargando(true);
 
-        // Elegimos el endpoint según la categoría seleccionada-
-        const endpoint =
+        const categoriasCargadas =
         categoria === 'tecnologia'
-            ? '/products?limit=24'
-            : `/products/category/${categoria}`;
+            ? CATEGORIAS_TECNOLOGIA
+            : [categoria];
 
-        // Axios: la respuesta ya viene convertida en "data"
-        const respuesta = await apiDummy.get(endpoint, {
-        signal: controlador.signal,
-        });
+        const respuestas = await Promise.all(
+        categoriasCargadas.map((categoriaTecnologia) =>
+            apiDummy.get(`/products/category/${categoriaTecnologia}?limit=0`, {
+            signal: controlador.signal,
+            })
+        )
+        );
 
-        
-        // DummyJSON responde 
-        const normalizados = respuesta.data.products.map((p) => ({
+        const normalizados = respuestas
+        .flatMap((respuesta) => respuesta.data.products)
+        .map((p) => ({
         id: `dj-${p.id}`, 
         titulo: p.title,
         precio: p.price,
