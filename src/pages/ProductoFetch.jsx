@@ -5,6 +5,14 @@ import { formatearPrecio } from '../utils/formato.js';
 
 const URL_FAKESTORE = 'https://fakestoreapi.com/products';
 
+const CATEGORIAS=[
+    { valor: 'todas', texto: 'Todas las categorías' },
+    { valor: 'laptops', texto: 'Computadores' },
+    { valor: 'smartphones', texto: 'Celulares' },
+    { valor: 'tablets', texto: 'Tabletas' },
+    { valor: 'mobile-accessories', texto: 'Accesorios' },
+];
+
 function ProductosFetch() {
 
   const [productos, setProductos] = useState([]); // datos de la API
@@ -12,6 +20,7 @@ function ProductosFetch() {
   const [error, setError] = useState(null); // mensaje de error
   const [busqueda, setBusqueda] = useState(''); // texto del buscador
   const agregarProducto = useCarritoStore((state) => state.agregarProducto);
+  const [categoria, setCategoria] = useState('todas');
 
   // El arreglo vacío [] significa: "ejecútalo solo al montar".
     useEffect(() => {
@@ -20,7 +29,10 @@ function ProductosFetch() {
     try {
         setCargando(true);
 
-        const respuesta = await fetch(URL_FAKESTORE, {
+        const url = categoria === 'todas' ? 'https://dummyjson.com/products?limit=0'
+        : `https://dummyjson.com/products/category/${categoria}?limit=0`;
+
+        const respuesta = await fetch(url, {
         signal: controlador.signal,
         });
         
@@ -29,13 +41,15 @@ function ProductosFetch() {
         }
 
         const datos = await respuesta.json();
-        const normalizados = datos.map((p) => ({
+        const normalizados = datos.productos.map((p) => ({
         id: `fs-${p.id}`,
         titulo: p.title,
         precio: p.price,
         imagen: p.image,
         categoria: p.category,
         }));
+
+        
 
         setProductos(normalizados);
 
@@ -55,7 +69,7 @@ function ProductosFetch() {
 
     // FUNCIÓN DE LIMPIEZA: se ejecuta al desmontar el componente
     return () => controlador.abort();
-}, []);
+}, [categoria]);
 
   // No necesita otro estado: se calcula en cada render.
 const productosFiltrados = productos.filter((p) =>
@@ -81,6 +95,17 @@ return (
         <h2 className="catalogo__titulo">
         FakeStoreAPI <span className="etiqueta">fetch</span>
         </h2>
+
+        <select className="buscador"
+        value={categoria}
+        onChange={(e) => setCategoria(e.target.value)}
+        >
+            {CATEGORIAS.map((cat)=>(
+            <option key={cat.valor} value={cat.valor}>
+                {cat.texto}
+            </option>
+        ))}
+        </select>
 
         <input
         type="search"
