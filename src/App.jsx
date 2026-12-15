@@ -1,4 +1,4 @@
-import { Routes, Route } from 'react-router-dom';
+import { Routes, Route, Navigate} from 'react-router-dom';
 
 import Layout from './Layouts/layouts.jsx';
 import SectionCatalogo from './sections/SectionCatalogo.jsx';
@@ -27,7 +27,7 @@ function App() {
           <Route path="resumen" element={<Resumen />} />
         </Route>
         
-        <Route path="*" element={<NoEncontrado />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   );
