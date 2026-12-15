@@ -15,7 +15,7 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<Layout />}>
-        <Route index element={<Inicio />} />
+        <Route index element={<h1>inicio funcionando</h1>} />
 
         <Route path="catalogo" element={<SectionCatalogo/>}>
           <Route index element={<ProductosFetch />} />
